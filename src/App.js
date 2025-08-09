@@ -13,14 +13,26 @@ export default function App() {
 function Counter() {
   const [count, setCount] = useState(0);
 
-  const date = new Date("May 21st 2028");
-  date.return(
+  const date = new Date("May 21 2028");
+  date.setDate(date.getDate() + count);
+  return (
     <div>
       <div>
         <button onClick={() => setCount((c) => c - 1)}>-</button>
         <span>Count: {count}</span>
         <button onClick={() => setCount((c) => c + 1)}>+</button>
       </div>
+
+      <p>
+        <span>
+          {count === 0
+            ? "Today is "
+            : count > 0
+            ? `${count} days from today is `
+            : `${count} days ago was`}
+        </span>
+        <span>{date.toDateString()}</span>
+      </p>
     </div>
   );
 }
